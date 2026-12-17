@@ -47,7 +47,7 @@ Para exibir as métricas do modelo instalado, execute:
 uv run --locked pytest -qs tests/test_modelo.py::test_desempenho
 ```
 
-Para trocar o modelo, substitua apenas `app/spambase.joblib` por um pipeline confiável, ajustado com as mesmas colunas nomeadas e as classes 0 e 1. Rode `uv run --locked pytest -q` e reinicie o servidor somente se todos os testes passarem. A suíte inclui controles negativos com previsões constantes e testes da API. O fluxo em `.github/workflows/testes.yml` executa os testes em pushes e pull requests. Para bloquear uma implantação, torne o job **validar** obrigatório na proteção da branch e condicione a publicação ao sucesso desse job para o mesmo artefato. O projeto não publica automaticamente.
+Para trocar o modelo, substitua apenas `app/spambase.joblib` por um pipeline confiável, ajustado com as mesmas colunas nomeadas e as classes 0 e 1. Rode `uv run --locked pytest -q` e reinicie o servidor somente se todos os testes passarem. A suíte inclui controles negativos com previsões constantes e testes da API. O fluxo em `.github/workflows/testes.yml` executa os testes em pushes e pull requests. 
 
 O uso repetido do holdout para aceitar versões pode induzir adaptação indireta a essa amostra. Reserve também dados recentes independentes para avaliar mudanças futuras e monitore a incidência de falsos positivos.
 
