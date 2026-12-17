@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#182e30;font:16px/1.55 system-ui,sans-serif}
+.wrap{width:min(100% - 36px,1020px);margin:auto}
+header{background:white;border-bottom:1px solid #dce3df}
+header .wrap,.row,strong{display:flex;align-items:center;justify-content:space-between}
+header .wrap{height:76px;font-size:14px;color:#54676a}
+strong{font-size:23px;gap:10px;letter-spacing:-1px;color:#164e48}
+h1{margin:62px 0 6px;font-size:clamp(32px,5vw,48px);letter-spacing:-.05em;line-height:1.2}
+p,footer{margin:0;color:#536669}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin:32px 0 18px}
+form,aside{border:1px solid #d6e1da;border-radius:20px;padding:28px;background:white}
+label{font-weight:650;font-size:18px}
+button,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer;border:0;border-radius:9px;background:#eff3ef;padding:7px 12px;font-weight:550}
+button:hover,select:hover{background:#dcebe4}
+textarea{display:block;width:100%;resize:vertical;min-height:200px;margin:18px 0 12px;padding:16px;border:1px solid #bacbc5;border-radius:12px}
+:focus-visible{outline:3px solid #46958b;outline-offset:2px}
+.row{font-size:14px;gap:6px;color:#435759}
+#work{margin-left:6px}
+#clear{background:none;text-decoration:underline;margin-left:auto}
+#submit{width:100%;padding:14px;margin-top:22px;background:#155e54;color:white}
+#submit:hover{background:#0c473f}
+#submit:disabled{opacity:.6}
+aside{background:#e6f1ee;color:#24625b;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:center}
+aside[data-state="spam"]{background:#fff0de;color:#994313;border-color:#ebd8bf}
+aside[data-state="ok"]{background:#ddf5e3;color:#12613c}
+aside[data-state="error"]{background:#ffecea;color:#922e22}
+.tag{font-size:12px;letter-spacing:2px;font-weight:750;margin-bottom:26px}
+h2{margin:18px 0 8px;letter-spacing:-.04em;font-size:26px}
+aside p{max-width:260px}
+footer{font-size:14px;margin-bottom:36px}
+@media(max-width:740px){
+.grid{grid-template-columns:1fr;gap:14px;margin-top:20px}
+header span{display:none}header .wrap{height:60px}h1{margin-top:30px}
+form,aside{padding:16px}textarea{min-height:150px}
+aside svg{display:none}.tag{margin-bottom:0}h2{margin-top:6px}
+.row{flex-wrap:wrap;font-size:13px}button{padding:7px}
+}

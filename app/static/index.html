@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triagem • Classificador de e-mails</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><strong></strong><span>Spambase · Classificação binária</span></div></header>
+<main class="wrap">
+<h1>Este e-mail é spam?</h1>
+<p>Analise uma mensagem em inglês ou use um dos exemplos abaixo.</p>
+<div class="grid">
+<form>
+<div class="row"><label for="input">Entrada</label><select id="mode" aria-label="Formato da entrada"><option value="text">Texto do e-mail</option><option value="csv">57 atributos (CSV)</option></select></div>
+<textarea id="input" maxlength="100000" spellcheck="false" autocomplete="off" required placeholder="Cole aqui o conteúdo do e-mail…"></textarea>
+<div class="row"><div id="examples">Exemplos <button type="button" id="work">Reunião</button> <button type="button" id="offer">Promoção</button> <button type="button" id="job">Oferta de emprego</button></div><button id="clear" type="button">Limpar</button></div>
+<button id="submit" disabled>Classificar e-mail &nbsp; →</button>
+</form>
+<aside aria-live="polite">
+<div class="tag">RESULTADO</div>
+<svg viewBox="0 0 200 128" width="180" aria-hidden="true">
+<circle cx="100" cy="66" r="59" fill="currentColor" opacity=".09"/>
+<g stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 54h16m-9 12h9m119 11h15m-15 9h7"/>
+<path d="M47 55l53-36 53 36v52H47z" fill="currentColor" fill-opacity=".14"/>
+<rect x="61" y="29" width="78" height="64" rx="4" fill="white"/>
+<path d="M76 43h48M76 53h48M76 63h27"/>
+<path d="M47 55l53 33 53-33v52H47z" fill="#fcfffe"/>
+<path d="M47 107l40-27m26 0 40 27"/>
+</g></svg>
+<h2 id="result">Aguardando análise</h2>
+<p id="description">A previsão do modelo aparecerá aqui.</p>
+</aside>
+</div>
+<footer><b>Evite dados sensíveis.</b></footer>
+</main></body></html>
