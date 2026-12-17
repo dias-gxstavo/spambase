@@ -1,6 +1,6 @@
 # Triagem de e-mails com o Spambase
 
-Aplicação local de classificação binária. O FastAPI serve a página HTML, CSS e JavaScript e carrega uma única vez o pipeline exportado no notebook (padronização e SVM RBF). A aplicação não treina modelos, não consulta serviços externos e não usa banco de dados.
+Aplicação local de classificação binária. O FastAPI serve a página HTML, CSS e JavaScript e carrega uma única vez o pipeline exportado no notebook (padronização e SVM RBF).
 
 ## Execução local
 
@@ -18,13 +18,54 @@ Abra [a interface local](http://127.0.0.1:8000/) pelo servidor. A rota [/docs](h
 
 ## Demonstração
 
-1. Clique em **Reunião** e em **Classificar e-mail**. Com o arquivo incluído, a saída é classe 0 (legítimo).
-2. Repita com **Oferta** para observar a classe 1 (spam). Esses exemplos ilustram o uso e não compõem a avaliação estatística.
-3. Cole um novo texto em inglês ou escolha **57 atributos (CSV)**. Nesse modo, cole uma linha sem cabeçalho e sem a última coluna de classe, com vírgulas entre valores e ponto decimal. O arquivo de teste tem uma coluna extra chamada spam que deve ser removida na entrada.
+
+### Como testar os 57 atributos em CSV
+
+1. Na [interface local](http://127.0.0.1:8000/), selecione **57 atributos (CSV)**.
+2. Copie **uma linha por vez** dos exemplos abaixo e cole no campo de entrada.
+3. Clique em **Classificar e-mail** e compare a previsão com o resultado indicado para o modelo incluído.
+
+Use os valores originais na ordem do arquivo, separados por vírgulas e com ponto decimal. O pipeline já faz a padronização. Não inclua cabeçalho, vírgula no final ou a coluna `spam`.
+
+#### Exemplo 1 · Spam
+
+A linha 2 de `tests/holdout.csv`, contando o cabeçalho, deve retornar **Provável spam (classe 1)**.
+
+```csv
+0,0,0,0,0.63,0,0.31,0.63,0.31,0.63,0.31,0.31,0.31,0,0,0.31,0,0,3.18,0,0.31,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.135,0,0.135,0,0,3.537,40,191
+```
+
+#### Exemplo 2 · E-mail legítimo
+
+A linha 365 do mesmo arquivo deve retornar **Provável e-mail legítimo (classe 0)**.
+
+```csv
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.07,0,0.07,0,0,0,0.07,0,0,0,0,0,0,0.07,0,0,0,0,0,0,0,0,0,0.104,0.324,0,0,0.011,4.411,28,1866
+```
+
+#### Por que remover a coluna 58?
+
+O arquivo de teste inclui a resposta conhecida de cada mensagem. O modelo recebe os primeiros 57 valores para prever a classe. A última coluna serve para conferir se ele acertou.
+
+| Posição | Significado |
+|---|---|
+| 1 a 48 | Frequências percentuais de palavras |
+| 49 a 54 | Frequências percentuais de caracteres |
+| 55 | Comprimento médio das sequências de maiúsculas |
+| 56 | Comprimento da maior sequência de maiúsculas |
+| 57 | Total de letras maiúsculas |
+| 58 | Classe real, 0 para legítimo e 1 para spam. Exclua da entrada. |
+
+Se a previsão divergir da classe real, você encontrou um erro de classificação. Se a interface rejeitar a entrada, confira se copiou somente uma linha com 57 números.
+
+### Como a interface chama a API
 
 O navegador consulta `GET /api/campos` e envia a `POST /api/predicao` um objeto JSON com a chave `atributos` e os 57 pares nome/valor. A API valida e ordena as colunas conforme `app/campos.json`. A resposta é `{"classe": 0}` ou `{"classe": 1}`. O pipeline aplica sua própria transformação. Envie valores originais.
 
 A extração local segue a descrição da UCI. Considera palavras alfanuméricas ASCII sem distinção de caixa, calcula 48 frequências percentuais de palavras, seis de caracteres e três estatísticas das sequências de A a Z maiúsculas. Na ausência de maiúsculas usa zeros. O limite de texto é 100 mil unidades UTF-16. A interface não interpreta HTML, MIME ou anexos.
+
+**Limitação importante.** Não há mensagens brutas pareadas na base para validar a equivalência exata do extrator. A avaliação abaixo cobre os vetores originais. Textos curtos, em português, sem maiúsculas ou de campanhas modernas podem ter resultado muito diferente. Uma previsão de classe 0 não comprova que o conteúdo é seguro.
+
 
 **Limitação importante.** Textos curtos, em português, sem maiúsculas ou de campanhas modernas podem ter resultado muito diferente. **Uma previsão de classe 0 não comprova que o conteúdo é seguro.**
 
@@ -47,7 +88,7 @@ Para exibir as métricas do modelo instalado, execute:
 uv run --locked pytest -qs tests/test_modelo.py::test_desempenho
 ```
 
-Para trocar o modelo, substitua apenas `app/spambase.joblib` por um pipeline confiável, ajustado com as mesmas colunas nomeadas e as classes 0 e 1. Rode `uv run --locked pytest -q` e reinicie o servidor somente se todos os testes passarem. A suíte inclui controles negativos com previsões constantes e testes da API. O fluxo em `.github/workflows/testes.yml` executa os testes em pushes e pull requests. 
+Para trocar o modelo, substitua apenas `app/spambase.joblib` por um pipeline confiável, ajustado com as mesmas colunas nomeadas e as classes 0 e 1. Rode `uv run --locked pytest -q` e reinicie o servidor somente se todos os testes passarem. A suíte inclui controles negativos com previsões constantes e testes da API. O fluxo em `.github/workflows/testes.yml` executa os testes em pushes e pull requests. Para bloquear uma implantação, torne o job **validar** obrigatório na proteção da branch e condicione a publicação ao sucesso desse job para o mesmo artefato. O projeto não publica automaticamente.
 
 O uso repetido do holdout para aceitar versões pode induzir adaptação indireta a essa amostra. Reserve também dados recentes independentes para avaliar mudanças futuras e monitore a incidência de falsos positivos.
 
