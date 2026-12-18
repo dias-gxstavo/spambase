@@ -10,9 +10,9 @@ uv run --locked pytest -q
 uv run --locked uvicorn app.main:app --reload
 ```
 
-O uv usa o Python 3.14 definido em `.python-version`, cria a pasta `.venv` e instala as versões registradas em `uv.lock`. Na primeira execução, pode baixar o interpretador e as bibliotecas. Os comandos com `uv run` dispensam ativação manual. Use `--reload` somente no desenvolvimento.
+O uv usa o Python 3.14 definido em `.python-version`, cria a pasta `.venv` e instala as versões registradas em `uv.lock`. Na primeira execução, pode baixar o interpretador e as bibliotecas. Os comandos com `uv run` dispensam ativação manual.
 
-Para executar apenas o servidor sem instalar o grupo de desenvolvimento, use `uv run --locked --no-dev uvicorn app.main:app`. Mantenha `uv.lock` e `.python-version` no Git. Ao alterar dependências intencionalmente, atualize o lock com `uv lock` e repita os testes antes de publicar a mudança.
+Para executar apenas o servidor sem instalar o grupo de desenvolvimento, use `uv run --locked --no-dev uvicorn app.main:app`.
 
 Abra [a interface local](http://127.0.0.1:8000/) pelo servidor. A rota [/docs](http://127.0.0.1:8000/docs) apresenta o contrato da API. Encerre com Ctrl+C.
 
