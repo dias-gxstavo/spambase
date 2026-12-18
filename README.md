@@ -7,7 +7,7 @@ Aplicação local de classificação binária. O FastAPI serve a página HTML, C
 ```bash
 uv sync --locked
 uv run --locked pytest -q
-uv run --locked uvicorn app.main:app --reload
+uv run --locked uvicorn app.main:app
 ```
 
 O uv usa o Python 3.14 definido em `.python-version`, cria a pasta `.venv` e instala as versões registradas em `uv.lock`. Na primeira execução, pode baixar o interpretador e as bibliotecas. Os comandos com `uv run` dispensam ativação manual.
